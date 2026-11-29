@@ -36,7 +36,7 @@ const render = function () {
     const btn = document.createElement('button');
     btn.textContent = 'X';
 
-    li.append(span, btn);
+    li.append(btn,span);
     taskList.appendChild(li);
   });
   const left = tasks.filter((t) => !t.done).length;
