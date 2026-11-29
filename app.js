@@ -9,6 +9,20 @@ let tasks = [
   { id: 3, text: 'Learn OOP', done: false },
 ];
 
+const save = function () {
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+};
+
+const load = function () {
+  try {
+    const saved = JSON.parse(localStorage.getItem('tasks'));
+    return Array.isArray(saved) ? saved : null;
+  } catch (err) {
+    console.warn('Could not read saved tasks', err.message);
+    return null;
+  }
+};
+
 const render = function () {
   taskList.innerHTML = '';
   tasks.forEach((task) => {
@@ -27,14 +41,15 @@ const render = function () {
   });
   const left = tasks.filter((t) => !t.done).length;
   counter.textContent = `${left} left`;
+  save();
 };
 const addTask = function () {
-  const newtext = taskInput.value.trim();
-  if (!newtext) {
+  const text = taskInput.value.trim();
+  if (!text) {
     taskInput.value = '';
     return;
   }
-  tasks.push({ id: Date.now(), text: newtext, done: false });
+  tasks.push({ id: Date.now(), text: text, done: false });
   render();
   taskInput.value = '';
 };
@@ -59,4 +74,8 @@ taskList.addEventListener('click', (e) => {
   render();
 });
 
+const savedTasks = load();
+if (savedTasks !== null) {
+  tasks = savedTasks;
+}
 render();
